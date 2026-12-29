@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f2eb">
+<title>SABRINA LIFE 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#f6f2eb;
+color:#48382e;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+header{
+padding:38px 20px 25px;
+text-align:center;
+}
+h1{
+font-family:Georgia,serif;
+font-weight:400;
+letter-spacing:4px;
+font-size:29px;
+margin:0;
+}
+.subtitle{
+font-size:11px;
+letter-spacing:4px;
+color:#a18a68;
+margin-top:12px;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:0 16px 100px;
+}
+.card{
+background:#fffdf9;
+border:1px solid #e8dfd2;
+border-radius:20px;
+padding:20px;
+margin-bottom:16px;
+}
+h2{
+font-family:Georgia,serif;
+font-weight:400;
+font-size:24px;
+margin:0 0 16px;
+}
+.task{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid #eee8df;
+font-size:15px;
+}
+.task span{flex:1}
+.task.done span{
+text-decoration:line-through;
+opacity:.45;
+}
+input[type=checkbox]{
+width:22px;
+height:22px;
+accent-color:#92764f;
+}
+input,textarea,button{
+font:inherit;
+}
+input[type=date],input[type=text],textarea{
+width:100%;
+padding:14px;
+border:1px solid #ded3c3;
+border-radius:12px;
+background:#faf7f1;
+color:#48382e;
+}
+textarea{
+min-height:110px;
+resize:vertical;
+margin:8px 0;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px 18px;
+background:#68513e;
+color:white;
+}
+.delete{
+background:transparent;
+color:#a18a68;
+padding:5px;
+}
+.progress{
+height:8px;
+background:#e9e0d3;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+#bar{
+height:100%;
+background:#b49a70;
+width:0;
+transition:width .3s;
+}
+#percent{
+font-family:Georgia,serif;
+font-size:38px;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fffdf9;
+border-top:1px solid #e8dfd2;
+display:flex;
+justify-content:space-around;
+padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+}
+nav button{
+background:transparent;
+color:#92764f;
+font-size:11px;
+padding:6px;
+}
+nav button.active{
+color:#48382e;
+font-weight:bold;
+}
+.icon{
+display:block;
+font-size:22px;
+margin-bottom:5px;
+}
+.page{display:none}
+.page.active{display:block}
+.muted{
+color:#a18a68;
+font-size:12px;
+line-height:1.6;
+}
+.row{
+display:flex;
+gap:8px;
+margin-top:16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SABRINA LIFE</h1>
+<div class="subtitle">2027 · MY BEST ERA</div>
+</header>
+
+<main>
+
+<div class="card">
+<input type="date" id="date">
+</div>
+
+<section id="home" class="page active">
+
+<div class="card">
+<div class="muted">МОЙ ПРОГРЕСС СЕГОДНЯ</div>
+<div id="percent">0%</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>Мой день</h2>
+<div id="tasks"></div>
+<div class="row">
+<input id="newTask" type="text" placeholder="Новая задача">
+<button onclick="addTask()">+</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Мой главный фокус</h2>
+<textarea data-field="focus" placeholder="Что сегодня действительно важно?"></textarea>
+</div>
+
+</section>
+
+<section id="habits" class="page">
+<div class="card">
+<h2>Мои привычки</h2>
+<div id="habitList"></div>
+</div>
+</section>
+
+<section id="goals" class="page">
+<div class="card">
+<h2>Мои цели</h2>
+<p>Цели на месяц</p>
+<textarea data-field="month" placeholder="Мои цели на этот месяц"></textarea>
+<p>Цели на 2027 год</p>
+<textarea data-field="year" placeholder="Мои главные цели"></textarea>
+<p>Моя жизнь через 3 года</p>
+<textarea data-field="future" placeholder="Какой я хочу видеть свою жизнь"></textarea>
+</div>
+</section>
+
+<section id="diary" class="page">
+<div class="card">
+<h2>Личный дневник</h2>
+<p>Мои мысли и чувства</p>
+<textarea data-field="thoughts"></textarea>
+<p>Что я сегодня сделала для себя?</p>
+<textarea data-field="success"></textarea>
+<p>За что я благодарна?</p>
+<textarea data-field="gratitude"></textarea>
+<p>Что я хочу улучшить завтра?</p>
+<textarea data-field="tomorrow"></textarea>
+</div>
+</section>
+
+<section id="life" class="page">
+<div class="card">
+<h2>Материнство</h2>
+<textarea data-field="baby" placeholder="Сон, кормление, прогулки, развитие и счастливые моменты"></textarea>
+</div>
+<div class="card">
+<h2>Бизнес и финансы</h2>
+<textarea data-field="money" placeholder="Доходы, расходы, идеи и планы"></textarea>
+</div>
+<div class="card">
+<h2>Красота и здоровье</h2>
+<textarea data-field="beauty" placeholder="Уход, здоровье и физическая активность"></textarea>
+</div>
+<div class="card">
+<h2>Мой блог</h2>
+<textarea data-field="blog" placeholder="Идеи, публикации и контент-план"></textarea>
+</div>
+<div class="card">
+<h2>Английский язык</h2>
+<textarea data-field="english" placeholder="Новые слова и результаты занятий"></textarea>
+</div>
+<div class="card">
+<h2>Резервная копия</h2>
+<button onclick="backup()">Скачать мои данные</button>
+<p class="muted">Записи хранятся на этом устройстве. Сохраняй резервную копию.</p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="show('home',this)">
+<span class="icon">⌂</span>Главная</button>
+<button onclick="show('habits',this)">
+<span class="icon">✓</span>Привычки</button>
+<button onclick="show('goals',this)">
+<span class="icon">◇</span>Цели</button>
+<button onclick="show('diary',this)">
+<span class="icon">✎</span>Дневник</button>
+<button onclick="show('life',this)">
+<span class="icon">♡</span>Моя жизнь</button>
+</nav>
+
+<script>
+const defaults=[
+"Утренний уход за собой",
+"20 минут английского",
+"Чтение и саморазвитие",
+"Время с ребёнком",
+"Прогулка",
+"Работа над бизнесом",
+"Работа над блогом",
+"Вечерний анализ дня"
+];
+
+const habits=[
+"Английский",
+"Чтение",
+"Уход за собой",
+"Посильная физическая активность",
+"Прогулка",
+"Планирование дня"
+];
+
+const key="sabrina-life-v1";
+let data={};
+
+try{
+data=JSON.parse(localStorage.getItem(key)||"{}");
+}catch(e){data={}}
+
+const date=document.getElementById("date");
+const now=new Date();
+date.value=[
+now.getFullYear(),
+String(now.getMonth()+1).padStart(2,"0"),
+String(now.getDate()).padStart(2,"0")
+].join("-");
+
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify(data));
+}catch(e){
+alert("Не удалось сохранить данные.");
+}
+}
+
+function day(){
+if(!data[date.value]){
+data[date.value]={
+tasks:defaults.map(t=>({text:t,done:false})),
+habits:{}
+};
+}
+return data[date.value];
+}
+
+function render(){
+const d=day();
+const list=document.getElementById("tasks");
+list.innerHTML="";
+
+d.tasks.forEach((t,i)=>{
+const row=document.createElement("div");
+row.className="task"+(t.done?" done":"");
+
+const box=document.createElement("input");
+box.type="checkbox";
+box.checked=t.done;
+box.onchange=()=>{
+t.done=box.checked;
+save();
+render();
+};
+
+const text=document.createElement("span");
+text.textContent=t.text;
+
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="×";
+del.onclick=()=>{
+d.tasks.splice(i,1);
+save();
+render();
+};
+
+row.append(box,text,del);
+list.append(row);
+});
+
+const total=d.tasks.length;
+const done=d.tasks.filter(t=>t.done).length;
+const p=total?Math.round(done/total*100):0;
+
+document.getElementById("percent").textContent=p+"%";
+document.getElementById("bar").style.width=p+"%";
+document.getElementById("result").textContent=
+done+" из "+total+" задач выполнено";
+
+const hl=document.getElementById("habitList");
+hl.innerHTML="";
+
+habits.forEach(h=>{
+const row=document.createElement("label");
+row.className="task";
+const box=document.createElement("input");
+box.type="checkbox";
+box.checked=!!d.habits[h];
+box.onchange=()=>{
+d.habits[h]=box.checked;
+save();
+};
+const text=document.createElement("span");
+text.textContent=h;
+row.append(box,text);
+hl.append(row);
+});
+
+document.querySelectorAll("textarea").forEach(el=>{
+const f=el.dataset.field;
+const global=["month","year","future"].includes(f);
+const store=global?(data.goals||={}):d;
+el.value=store[f]||"";
+el.oninput=()=>{
+store[f]=el.value;
+save();
+};
+});
+}
+
+function addTask(){
+const input=document.getElementById("newTask");
+if(!input.value.trim())return;
+day().tasks.push({
+text:input.value.trim(),
+done:false
+});
+input.value="";
+save();
+render();
+}
+
+function show(id,btn){
+document.querySelectorAll(".page").forEach(p=>
+p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>
+b.classList.remove("active"));
+btn.classList.add("active");
+window.scrollTo(0,0);
+}
+
+function backup(){
+const blob=new Blob([JSON.stringify(data,null,2)],
+{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="sabrina-life-backup.json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+date.onchange=render;
+render();
+</script>
+
+</body>
+</html>
